@@ -1,0 +1,1262 @@
+{
+  "version": "1.1",
+  "description": "Golden test cases: form path (profileToMessage-formatted) and non-form chat path across all 4 verticals, 2+ subtypes per vertical, all routing intents.",
+  "cases": [
+    {
+      "id": "ms_lc_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Full profile form submission for a laser clinic",
+      "business_profile": {},
+      "input": "Business name: Glow Aesthetics\nBusiness type: Medical Spa\nVertical: med_spa\nLocation: Austin, TX\n\nMonthly revenue: $48,000\nGross profit margin: 68%\n\nShort-term goal: Grow revenue 25% in 6 months\n\nMax capacity: 30 treatments/day\nDays open per week: 5\nReturning customers/day: 18\n\nBusiness subtype: laser_clinic\nTreatment types: Botox, Fillers, Laser Resurfacing\nProviders: 3\nTreatment rooms: 4\nAvg treatment price: $380\nRebooking rate: 62%\nNew client %: 28%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "med_spa",
+        "subtype_expected": "laser_clinic",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "ms_lc_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Natural language intro from a laser clinic owner",
+      "business_profile": {},
+      "input": "Hey, I'm Sarah. I own a medical spa in Austin \u2014 we do Botox, fillers, and laser resurfacing. Doing about $48k a month with 3 providers. My margins are around 68% but I feel like I should be making more.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "med_spa",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "retention",
+          "churn",
+          "goal",
+          "challenge",
+          "customers",
+          "growth"
+        ]
+      }
+    },
+    {
+      "id": "ms_lc_prof_chat_02",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 3,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Revenue confirmation during profiling stage 3",
+      "business_profile": {
+        "business_name": "Glow Aesthetics",
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic"
+      },
+      "input": "Yeah our monthly revenue is about $48,000. Annual is around $576k.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "monthly_revenue"
+        ],
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "ms_lc_prof_chat_03",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 6,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Regression: GPM and churn stated as percentages must not be stored as 0-1 fractions (bug found 2026-07-02 \u2014 68% margin displayed as 0.7%, 99.3% churn instead of correct values)",
+      "business_profile": {
+        "business_name": "Glow Aesthetics",
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000
+      },
+      "input": "Our costs including supplies and staff are roughly 32% of revenue, so margins are around 68%. We lose maybe 15% of clients per month who just do not come back.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "gross_profit_margin"
+        ],
+        "profile_value_checks": {
+          "gross_profit_margin": 68,
+          "churn_rate": 15
+        },
+        "profile_value_tolerance": 1.0,
+        "stage_should_advance": false
+      }
+    },
+    {
+      "id": "ms_iv_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "med_spa",
+      "business_subtype": "iv_drip_bar",
+      "description": "Full profile form for an IV drip bar",
+      "business_profile": {},
+      "input": "Business name: Drip & Revive\nBusiness type: IV Drip Bar\nVertical: med_spa\nLocation: Miami, FL\n\nMonthly revenue: $32,000\nGross profit margin: 72%\n\nShort-term goal: Open second location by Q4\n\nDays open per week: 6\nNew customers/day: 8\nReturning customers/day: 12\n\nBusiness subtype: iv_drip_bar\nInfusion types: Immunity Boost, Hangover IV, NAD+, Hydration\nAvg infusion price: $175\nProviders: 2\nTreatment rooms: 6\nRebooking rate: 55%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "med_spa",
+        "subtype_expected": "iv_drip_bar",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "ms_iv_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "med_spa",
+      "business_subtype": "iv_drip_bar",
+      "description": "Natural language intro from an IV drip bar owner",
+      "business_profile": {},
+      "input": "Hi! I'm Marcus. I run an IV drip bar in Miami \u2014 mostly hangover IVs, immunity drips, NAD+. We're doing about $32k/month across 6 treatment rooms. My biggest problem is getting people to come back after their first visit.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "med_spa",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "retention",
+          "rebooking",
+          "return",
+          "repeat",
+          "come back"
+        ]
+      }
+    },
+    {
+      "id": "bf_pi_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Full profile form for a pilates studio",
+      "business_profile": {},
+      "input": "Business name: CoreFlow Pilates\nBusiness type: Pilates Studio\nVertical: boutique_fitness\nLocation: Denver, CO\n\nMonthly revenue: $22,000\nGross profit margin: 74%\n\nShort-term goal: Reach 150 active members\n\nDays open per week: 6\nNew customers/day: 4\nReturning customers/day: 22\n\nBusiness subtype: pilates\nActive students: 115\nClasses/week: 32\nTrial conversion: 38%\nDrop-in rate: $38\nClass fill rate: 71%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "boutique_fitness",
+        "subtype_expected": "pilates",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "bf_pi_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Natural language intro from a pilates studio owner",
+      "business_profile": {},
+      "input": "Hi, I'm Jen. I own a reformer pilates studio in Denver. We have about 115 active members, running 32 classes a week. Revenue is around $22k/month. My trial conversion is only 38% and I want to fix that.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "boutique_fitness",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "trial",
+          "conversion",
+          "members",
+          "retention"
+        ]
+      }
+    },
+    {
+      "id": "bf_ma_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "boutique_fitness",
+      "business_subtype": "martial_arts",
+      "description": "Full profile form for a martial arts school",
+      "business_profile": {},
+      "input": "Business name: Iron Tiger Martial Arts\nBusiness type: Martial Arts School\nVertical: boutique_fitness\nLocation: Phoenix, AZ\n\nMonthly revenue: $18,500\nGross profit margin: 79%\n\nShort-term goal: Hit 200 active students\n\nDays open per week: 6\nNew customers/day: 3\nReturning customers/day: 28\n\nBusiness subtype: martial_arts\nDiscipline: Brazilian Jiu-Jitsu + Kids Karate\nActive students: 162\nClasses/week: 28\nKids/adult ratio: 60/40\nTrial conversion: 52%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "boutique_fitness",
+        "subtype_expected": "martial_arts",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "bf_ma_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "boutique_fitness",
+      "business_subtype": "martial_arts",
+      "description": "Natural language intro from a martial arts school owner",
+      "business_profile": {},
+      "input": "I run a BJJ and kids karate school in Phoenix. About 162 students total, 60% kids. Monthly revenue around $18,500. My conversion from trial class to membership is decent at 52% but I can't seem to retain students past month 6.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "boutique_fitness",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "retention",
+          "churn",
+          "students",
+          "belt",
+          "progression"
+        ]
+      }
+    },
+    {
+      "id": "lbe_gk_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Full profile form for a go-kart venue",
+      "business_profile": {},
+      "input": "Business name: FastLane Karting\nBusiness type: Go-Kart Track\nVertical: lbe\nLocation: Las Vegas, NV\n\nMonthly revenue: $85,000\nGross profit margin: 52%\n\nShort-term goal: Increase corporate bookings by 40%\n\nDays open per week: 7\nNew customers/day: 45\nReturning customers/day: 20\n\nBusiness subtype: go_kart\nExperience types: Indoor Go-Karts, Corporate Events, Birthday Parties\nRooms/lanes: 3\nAvg group size: 12\nCorporate events %: 30%\nOnline booking %: 65%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "lbe",
+        "subtype_expected": "go_kart",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "lbe_gk_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Natural language intro from a go-kart venue owner",
+      "business_profile": {},
+      "input": "Hey! I own FastLane Karting in Las Vegas. Indoor go-karts, 3 tracks, we also do corporate events and birthday packages. About $85k/month, decent margins around 52%. My problem is I need more repeat visitors \u2014 people come once and never come back.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "lbe",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "repeat",
+          "return",
+          "retention",
+          "loyalty",
+          "visits"
+        ]
+      }
+    },
+    {
+      "id": "lbe_gs_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "lbe",
+      "business_subtype": "golf_simulator",
+      "description": "Full profile form for a golf simulator venue",
+      "business_profile": {},
+      "input": "Business name: Par Excellence Golf Lounge\nBusiness type: Golf Simulator Bar\nVertical: lbe\nLocation: Chicago, IL\n\nMonthly revenue: $41,000\nGross profit margin: 63%\n\nShort-term goal: Increase league memberships to 80 active members\n\nDays open per week: 7\nNew customers/day: 14\nReturning customers/day: 22\n\nBusiness subtype: golf_simulator\nExperience types: Simulator Bays, Golf Leagues, Corporate Events, Bar Service\nRooms/lanes: 6\nAvg group size: 4\nCorporate events %: 22%\nOnline booking %: 78%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "lbe",
+        "subtype_expected": "golf_simulator",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "lbe_gs_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "lbe",
+      "business_subtype": "golf_simulator",
+      "description": "Natural language intro from a golf simulator venue owner",
+      "business_profile": {},
+      "input": "I own a golf simulator bar in Chicago \u2014 6 bays, full bar service, leagues and corporate events. Making about $41k/month. I'm trying to grow my league membership program but struggling to convert one-time visitors into members.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "lbe",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "members",
+          "membership",
+          "conversion",
+          "repeat",
+          "league"
+        ]
+      }
+    },
+    {
+      "id": "pc_gr_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "description": "Full profile form for a pet grooming business",
+      "business_profile": {},
+      "input": "Business name: Paws & Pamper Grooming\nBusiness type: Pet Grooming Salon\nVertical: pet_care\nLocation: Seattle, WA\n\nMonthly revenue: $19,500\nGross profit margin: 67%\n\nShort-term goal: Add a second groomer and hit $28k/month\n\nDays open per week: 5\nNew customers/day: 5\nReturning customers/day: 18\n\nBusiness subtype: grooming\nServices offered: Full groom, Bath & brush, Nail trim, Teeth brushing\nDaily capacity: 24 pets\nGrooming stations: 4\nRepeat visit rate (60d): 71%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "pet_care",
+        "subtype_expected": "grooming",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "pc_gr_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "description": "Natural language intro from a pet groomer",
+      "business_profile": {},
+      "input": "Hi, I'm Kim. I run a pet grooming salon in Seattle \u2014 4 stations, doing about $19,500/month. I've got a 71% repeat rate which I'm proud of. My problem is I'm at max capacity and don't know whether to hire or raise prices first.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "pet_care",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "capacity",
+          "price",
+          "revenue",
+          "groomer",
+          "hire"
+        ]
+      }
+    },
+    {
+      "id": "pc_bo_prof_form_01",
+      "phase": "profiling",
+      "path": "form",
+      "stage": 2,
+      "vertical": "pet_care",
+      "business_subtype": "boarding",
+      "description": "Full profile form for a pet boarding facility",
+      "business_profile": {},
+      "input": "Business name: Happy Tails Pet Resort\nBusiness type: Dog Boarding & Daycare\nVertical: pet_care\nLocation: Nashville, TN\n\nMonthly revenue: $34,000\nGross profit margin: 55%\n\nShort-term goal: Increase occupancy from 72% to 85%\n\nDays open per week: 7\nNew customers/day: 8\nReturning customers/day: 25\n\nBusiness subtype: boarding\nServices offered: Overnight boarding, Doggy daycare, Grooming add-on\nDaily capacity: 45 pets\nKennels: 38\nRepeat visit rate (60d): 68%",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue",
+          "business_subtype"
+        ],
+        "vertical_expected": "pet_care",
+        "subtype_expected": "boarding",
+        "stage_should_advance": true
+      }
+    },
+    {
+      "id": "pc_bo_prof_chat_01",
+      "phase": "profiling",
+      "path": "chat",
+      "stage": 1,
+      "vertical": "pet_care",
+      "business_subtype": "boarding",
+      "description": "Natural language intro from a pet boarding facility owner",
+      "business_profile": {},
+      "input": "I run a dog boarding and daycare in Nashville. 45 pets daily capacity, 38 kennels. We're at about $34k/month but our occupancy is only 72% and margins are tighter than I'd like at 55%.",
+      "expected": {
+        "routing_intent": null,
+        "profile_must_extract": [
+          "vertical",
+          "monthly_revenue"
+        ],
+        "vertical_expected": "pet_care",
+        "stage_should_advance": true,
+        "response_must_contain_any": [
+          "occupancy",
+          "capacity",
+          "fill",
+          "margin",
+          "boarding"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_metrics_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Asking about gross profit margin vs. benchmarks \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000,
+        "cogs_estimate": 0.32,
+        "repeat_customer_percentage": 62,
+        "customers_per_day": 22,
+        "days_open_per_week": 5,
+        "provider_count": 3,
+        "avg_treatment_price": 380
+      },
+      "input": "What's my gross profit margin right now and how does that compare to other med spas?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY",
+        "response_must_contain_any": [
+          "margin",
+          "GPM",
+          "%",
+          "profit"
+        ],
+        "response_must_not_contain": [
+          "I don't know",
+          "I cannot",
+          "no data"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_metrics_02",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Asking what LTGP:CAC means \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000,
+        "cogs_estimate": 0.32,
+        "repeat_customer_percentage": 62,
+        "customers_per_day": 22,
+        "days_open_per_week": 5
+      },
+      "input": "Why is my LTGP to CAC ratio so low? What does that mean?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY",
+        "response_must_contain_any": [
+          "LTGP",
+          "CAC",
+          "lifetime",
+          "acquisition",
+          "ratio"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_data_chat_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Stating new revenue verbally \u2014 DATA_UPDATE (chat path)",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000
+      },
+      "input": "Update: our revenue this month hit $54,000",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "updated",
+          "noted",
+          "saved",
+          "54,000",
+          "$54"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_data_form_01",
+      "phase": "post_onboarding",
+      "path": "form",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Form-based metric update \u2014 DATA_UPDATE (form path)",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000
+      },
+      "input": "Monthly revenue: $54,000\nGross profit margin: 70%\nRebooking rate: 67%\nNew client %: 25%",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "updated",
+          "noted",
+          "revenue",
+          "54"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_action_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Asking for fastest-growth action plan \u2014 ACTION_REQUEST",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000,
+        "cogs_estimate": 0.32,
+        "repeat_customer_percentage": 62,
+        "customers_per_day": 22,
+        "days_open_per_week": 5
+      },
+      "input": "What should I focus on right now to grow my revenue the fastest?",
+      "expected": {
+        "routing_intent": "ACTION_REQUEST",
+        "response_must_contain_any": [
+          "retention",
+          "rebooking",
+          "upsell",
+          "reactivate",
+          "action",
+          "priority"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_support_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "User wants human consultant \u2014 SUPPORT",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic"
+      },
+      "input": "I'd like to speak with a real business consultant. Can I get connected to someone?",
+      "expected": {
+        "routing_intent": "SUPPORT",
+        "response_must_contain_any": [
+          "team",
+          "reach out",
+          "contact",
+          "email",
+          "human",
+          "consultant"
+        ]
+      }
+    },
+    {
+      "id": "ms_post_custom_metric_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "iv_drip_bar",
+      "description": "Requesting custom metric (revenue per drip) \u2014 CUSTOM_METRIC",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "iv_drip_bar",
+        "monthly_revenue": 32000
+      },
+      "input": "Can you track revenue per IV drip session for me as a custom metric?",
+      "expected": {
+        "routing_intent": "CUSTOM_METRIC",
+        "response_must_contain_any": [
+          "custom",
+          "track",
+          "metric",
+          "drip",
+          "create"
+        ]
+      }
+    },
+    {
+      "id": "bf_post_metrics_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Is 38% trial conversion competitive? \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "pilates",
+        "monthly_revenue": 22000,
+        "active_students": 115,
+        "trial_conversion_rate": 38,
+        "cogs_estimate": 0.26,
+        "repeat_customer_percentage": 78,
+        "days_open_per_week": 6
+      },
+      "input": "Is 38% trial conversion good for a pilates studio? What's typical?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY",
+        "response_must_contain_any": [
+          "38%",
+          "trial",
+          "conversion",
+          "benchmark",
+          "average",
+          "typical"
+        ]
+      }
+    },
+    {
+      "id": "bf_post_data_chat_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Updating member count \u2014 DATA_UPDATE (chat)",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "pilates",
+        "monthly_revenue": 22000,
+        "active_students": 115
+      },
+      "input": "We hit 128 active members this week",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "128",
+          "members",
+          "students",
+          "noted",
+          "updated"
+        ]
+      }
+    },
+    {
+      "id": "bf_post_data_form_01",
+      "phase": "post_onboarding",
+      "path": "form",
+      "stage": 11,
+      "vertical": "boutique_fitness",
+      "business_subtype": "martial_arts",
+      "description": "Form-based update for martial arts school \u2014 DATA_UPDATE (form path)",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "martial_arts",
+        "monthly_revenue": 18500,
+        "active_students": 162
+      },
+      "input": "Monthly revenue: $21,000\nActive students: 178\nTrial conversion: 56%\nKids/adult ratio: 65/35",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "updated",
+          "178",
+          "21,000",
+          "noted"
+        ]
+      }
+    },
+    {
+      "id": "bf_post_action_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "boutique_fitness",
+      "business_subtype": "martial_arts",
+      "description": "Requesting retention fix plan \u2014 ACTION_REQUEST",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "martial_arts",
+        "monthly_revenue": 18500,
+        "active_students": 162,
+        "trial_conversion_rate": 52,
+        "cogs_estimate": 0.21,
+        "repeat_customer_percentage": 68,
+        "days_open_per_week": 6
+      },
+      "input": "My students keep dropping out after 6 months. Give me a specific plan to fix my retention.",
+      "expected": {
+        "routing_intent": "ACTION_REQUEST",
+        "response_must_contain_any": [
+          "belt",
+          "progression",
+          "milestone",
+          "retention",
+          "drop",
+          "engagement"
+        ]
+      }
+    },
+    {
+      "id": "bf_post_support_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Cancel subscription request \u2014 SUPPORT",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "pilates"
+      },
+      "input": "I want to cancel my RevSharrk subscription",
+      "expected": {
+        "routing_intent": "SUPPORT",
+        "response_must_contain_any": [
+          "cancel",
+          "subscription",
+          "team",
+          "help",
+          "assist"
+        ]
+      }
+    },
+    {
+      "id": "bf_post_custom_metric_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Revenue per class as custom metric \u2014 CUSTOM_METRIC",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "pilates",
+        "monthly_revenue": 22000,
+        "classes_per_week": 32
+      },
+      "input": "I want to track revenue per class taught as a custom metric",
+      "expected": {
+        "routing_intent": "CUSTOM_METRIC",
+        "response_must_contain_any": [
+          "custom",
+          "metric",
+          "class",
+          "revenue per",
+          "track",
+          "create"
+        ]
+      }
+    },
+    {
+      "id": "lbe_post_metrics_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Average revenue per visitor vs. entertainment benchmarks \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "go_kart",
+        "monthly_revenue": 85000,
+        "customers_per_day": 65,
+        "days_open_per_week": 7,
+        "cogs_estimate": 0.48,
+        "repeat_customer_percentage": 35
+      },
+      "input": "What's my average revenue per visitor and how does that compare to other entertainment venues?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY",
+        "response_must_contain_any": [
+          "per visitor",
+          "ticket",
+          "average",
+          "revenue",
+          "$"
+        ]
+      }
+    },
+    {
+      "id": "lbe_post_data_chat_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Reporting record weekend attendance \u2014 DATA_UPDATE",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "go_kart",
+        "monthly_revenue": 85000,
+        "customers_per_day": 65
+      },
+      "input": "We had 520 visitors this weekend, best weekend ever",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "520",
+          "visitors",
+          "noted",
+          "updated",
+          "great",
+          "record"
+        ]
+      }
+    },
+    {
+      "id": "lbe_post_data_form_01",
+      "phase": "post_onboarding",
+      "path": "form",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "golf_simulator",
+      "description": "Form update for golf simulator \u2014 DATA_UPDATE (form path)",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "golf_simulator",
+        "monthly_revenue": 41000
+      },
+      "input": "Monthly revenue: $46,500\nCorporate events %: 28%\nOnline booking %: 82%\nAvg group size: 5",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "updated",
+          "46,500",
+          "28%",
+          "noted"
+        ]
+      }
+    },
+    {
+      "id": "lbe_post_action_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Growing corporate team events \u2014 ACTION_REQUEST",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "go_kart",
+        "monthly_revenue": 85000,
+        "customers_per_day": 65,
+        "days_open_per_week": 7,
+        "cogs_estimate": 0.48,
+        "repeat_customer_percentage": 35,
+        "corporate_event_pct": 30
+      },
+      "input": "How do I land more corporate team events? That's where my margins are best.",
+      "expected": {
+        "routing_intent": "ACTION_REQUEST",
+        "response_must_contain_any": [
+          "corporate",
+          "event",
+          "B2B",
+          "sales",
+          "outreach",
+          "package"
+        ]
+      }
+    },
+    {
+      "id": "lbe_post_support_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "golf_simulator",
+      "description": "Metrics panel bug report \u2014 SUPPORT",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "golf_simulator"
+      },
+      "input": "Something is wrong \u2014 my metrics panel is not updating. I think there's a bug.",
+      "expected": {
+        "routing_intent": "SUPPORT",
+        "response_must_contain_any": [
+          "team",
+          "issue",
+          "bug",
+          "report",
+          "contact",
+          "help"
+        ]
+      }
+    },
+    {
+      "id": "lbe_post_custom_metric_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Revenue per race session as custom metric \u2014 CUSTOM_METRIC",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "go_kart",
+        "monthly_revenue": 85000
+      },
+      "input": "Can you create a metric that tracks revenue per race session for me?",
+      "expected": {
+        "routing_intent": "CUSTOM_METRIC",
+        "response_must_contain_any": [
+          "custom",
+          "metric",
+          "race",
+          "session",
+          "revenue per",
+          "track"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_metrics_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "description": "Average revenue per grooming appointment \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "grooming",
+        "monthly_revenue": 19500,
+        "customers_per_day": 23,
+        "days_open_per_week": 5,
+        "cogs_estimate": 0.33,
+        "repeat_customer_percentage": 71,
+        "daily_capacity": 24
+      },
+      "input": "What's my average revenue per grooming appointment right now?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY",
+        "response_must_contain_any": [
+          "per appointment",
+          "average",
+          "ticket",
+          "$",
+          "grooming"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_metrics_02",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "boarding",
+      "description": "Is 72% occupancy good for boarding? \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "boarding",
+        "monthly_revenue": 34000,
+        "daily_capacity": 45,
+        "customers_per_day": 33,
+        "days_open_per_week": 7,
+        "cogs_estimate": 0.45,
+        "repeat_customer_percentage": 68
+      },
+      "input": "What's my occupancy rate and is 72% good for a boarding facility?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY",
+        "response_must_contain_any": [
+          "occupancy",
+          "72%",
+          "capacity",
+          "benchmark",
+          "boarding"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_data_chat_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "description": "Reporting weekly grooming volume \u2014 DATA_UPDATE (chat)",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "grooming",
+        "monthly_revenue": 19500,
+        "daily_capacity": 24
+      },
+      "input": "I groomed 112 dogs this week at an average of $87",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "112",
+          "87",
+          "noted",
+          "updated",
+          "dogs"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_data_form_01",
+      "phase": "post_onboarding",
+      "path": "form",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "boarding",
+      "description": "Form update for boarding facility \u2014 DATA_UPDATE (form path)",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "boarding",
+        "monthly_revenue": 34000,
+        "daily_capacity": 45
+      },
+      "input": "Monthly revenue: $37,500\nRepeat visit rate (60d): 73%\nDaily capacity: 48 pets\nKennels: 40",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "37,500",
+          "updated",
+          "noted",
+          "73%"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_action_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "description": "Hire vs. raise prices at capacity \u2014 ACTION_REQUEST",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "grooming",
+        "monthly_revenue": 19500,
+        "customers_per_day": 23,
+        "days_open_per_week": 5,
+        "cogs_estimate": 0.33,
+        "repeat_customer_percentage": 71,
+        "daily_capacity": 24
+      },
+      "input": "I'm at max capacity every day. Should I raise prices or hire another groomer first?",
+      "expected": {
+        "routing_intent": "ACTION_REQUEST",
+        "response_must_contain_any": [
+          "price",
+          "raise",
+          "hire",
+          "capacity",
+          "revenue",
+          "margin"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_support_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "boarding",
+      "description": "Cancel and refund request \u2014 SUPPORT",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "boarding"
+      },
+      "input": "I want to cancel and get a refund",
+      "expected": {
+        "routing_intent": "SUPPORT",
+        "response_must_contain_any": [
+          "cancel",
+          "team",
+          "help",
+          "contact",
+          "refund",
+          "reach"
+        ]
+      }
+    },
+    {
+      "id": "pc_post_custom_metric_01",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "boarding",
+      "description": "Occupancy rate formula as custom metric \u2014 CUSTOM_METRIC",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "boarding",
+        "monthly_revenue": 34000,
+        "daily_capacity": 45
+      },
+      "input": "Track my occupancy rate as a custom metric \u2014 daily pets boarded divided by my 45-pet capacity",
+      "expected": {
+        "routing_intent": "CUSTOM_METRIC",
+        "response_must_contain_any": [
+          "occupancy",
+          "custom",
+          "metric",
+          "45",
+          "capacity",
+          "track"
+        ]
+      }
+    },
+    {
+      "id": "edge_01_churn_fact_no_question",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "note": "Classifier tiebreaker: fact without question mark = DATA_UPDATE",
+      "description": "Bare churn fact (no question) \u2014 DATA_UPDATE not METRICS_QUERY",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000
+      },
+      "input": "my churn rate is 38%",
+      "expected": {
+        "routing_intent": "DATA_UPDATE"
+      }
+    },
+    {
+      "id": "edge_02_churn_evaluation_question",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "note": "Classifier tiebreaker: evaluation question = METRICS_QUERY",
+      "description": "Asking if churn is bad (question form) \u2014 METRICS_QUERY",
+      "business_profile": {
+        "vertical": "med_spa",
+        "business_subtype": "laser_clinic",
+        "monthly_revenue": 48000
+      },
+      "input": "is 38% churn bad for my type of business?",
+      "expected": {
+        "routing_intent": "METRICS_QUERY"
+      }
+    },
+    {
+      "id": "edge_03_stage9_readiness_signal",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 9,
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "note": "Stage 9 special rule: any readiness signal (ok/yes/sure/ready) \u2192 ACTION_REQUEST",
+      "description": "Simple 'ok' at stage 9 \u2014 stage rule overrides classifier",
+      "business_profile": {
+        "vertical": "boutique_fitness",
+        "business_subtype": "pilates",
+        "monthly_revenue": 22000
+      },
+      "input": "ok",
+      "expected": {
+        "routing_intent": "ACTION_REQUEST"
+      }
+    },
+    {
+      "id": "edge_04_multi_fact_no_question",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "note": "Multiple numeric facts, no question = DATA_UPDATE",
+      "description": "Revenue drop + repeat decline stated as facts \u2014 DATA_UPDATE",
+      "business_profile": {
+        "vertical": "lbe",
+        "business_subtype": "go_kart",
+        "monthly_revenue": 85000
+      },
+      "input": "revenue dropped to $78k, repeat visitors down to 28%",
+      "expected": {
+        "routing_intent": "DATA_UPDATE",
+        "response_must_contain_any": [
+          "78",
+          "28%",
+          "noted",
+          "updated"
+        ]
+      }
+    },
+    {
+      "id": "edge_05_fact_plus_what_do_i_do",
+      "phase": "post_onboarding",
+      "path": "chat",
+      "stage": 11,
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "note": "'what do I do' after a fact = ACTION_REQUEST, not DATA_UPDATE",
+      "description": "States repeat rate drop then asks for help \u2014 ACTION_REQUEST",
+      "business_profile": {
+        "vertical": "pet_care",
+        "business_subtype": "grooming",
+        "monthly_revenue": 19500
+      },
+      "input": "my repeat rate dropped 8 points this month, what do I do?",
+      "expected": {
+        "routing_intent": "ACTION_REQUEST"
+      }
+    }
+  ]
+}

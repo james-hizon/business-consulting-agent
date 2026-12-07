@@ -1,0 +1,427 @@
+{
+  "version": "1.1",
+  "description": "Full multi-turn non-form conversation scripts. Each turn includes the expected RevSharrk response so you can compare what you see in the UI against what you should see.",
+  "conversations": [
+
+    {
+      "id": "ms_laser_full_chat",
+      "vertical": "med_spa",
+      "business_subtype": "laser_clinic",
+      "description": "Full non-form session: Medical Spa (Laser Clinic) — Sarah in Austin",
+      "turns": [
+        {
+          "turn": 1,
+          "stage": 1,
+          "label": "Intro",
+          "you": "Hey, I'm Sarah. I own a medical spa in Austin — we do Botox, fillers, and laser resurfacing. Doing about $48k a month with 3 providers. My margins feel decent but I think I'm leaving money on the table.",
+          "expect": "RevSharrk welcomes you, confirms it's a med spa, and asks ONE follow-up question about your main challenge — retention, new clients, or spend per visit. Does NOT ask for all your numbers yet.",
+          "revsharrk_example": "Welcome, Sarah! Medical spa in Austin, $48k/month, 3 providers — solid foundation. Before I run your numbers, I want to understand where the gap is. When you say you're leaving money on the table, is it more that clients aren't coming back, they're not spending enough per visit, or you simply don't have enough new clients coming in?"
+        },
+        {
+          "turn": 2,
+          "stage": 2,
+          "label": "Goals",
+          "you": "My main goal is to grow revenue by 25% in the next 6 months without adding a 4th provider.",
+          "expect": "RevSharrk acknowledges the constraint (no new provider) and asks about your customer volume — clients per day and/or rebooking/retention rate.",
+          "revsharrk_example": "Got it — 25% growth to ~$60k/month, staying at 3 providers. That means the answer has to come from your existing capacity and client base. Help me understand your flow: how many clients are you seeing per day on average, and what percentage are repeat visits vs. new faces?"
+        },
+        {
+          "turn": 3,
+          "stage": 3,
+          "label": "Customer volume",
+          "you": "We see about 22 clients a day across 5 days a week. We have 4 treatment rooms. Rebooking rate is around 62% and about 28% of our clients are new each month.",
+          "expect": "RevSharrk asks about your average treatment price and/or cost structure — not both at once.",
+          "revsharrk_example": "22 clients/day, 4 rooms, 62% rebooking, 28% new — clear picture. What's your average treatment value? And roughly what does your cost structure look like — what percentage of revenue goes to supplies, staff, and rent combined?"
+        },
+        {
+          "turn": 4,
+          "stage": 4,
+          "label": "Pricing + costs",
+          "you": "Average treatment is about $380. Our costs including supplies and staff are roughly 32% of revenue, so margins are around 68%.",
+          "expect": "RevSharrk confirms strong margin and asks how you acquire new clients — marketing spend, channels, referrals.",
+          "revsharrk_example": "$380 average, 32% costs, 68% gross margin — that's strong for a med spa. Now help me understand the acquisition side: how are new clients finding you, and what are you spending per month to bring them in?"
+        },
+        {
+          "turn": 5,
+          "stage": 5,
+          "label": "Acquisition + churn",
+          "you": "We spend about $2,500 a month on Instagram ads and Google. Most new clients come from referrals though. We lose maybe 15% of clients per month who just don't come back.",
+          "expect": "RevSharrk flags 15% monthly churn as a concern and asks about your max capacity — how many treatments per day at full booking.",
+          "revsharrk_example": "$2,500/month on ads, mostly referrals — efficient acquisition. But 15% monthly churn is the tension point: you're spending to acquire and losing 1 in 7 clients every month. One more thing — you mentioned 80% capacity. What's your actual max? How many treatments could you do in a day if fully booked across all 3 providers and 4 rooms?"
+        },
+        {
+          "turn": 6,
+          "stage": 6,
+          "label": "Capacity + constraints",
+          "you": "We're at about 80% capacity most days. No formal waitlist. Our biggest bottleneck is provider time — 3 providers, 4 rooms, 8 hours a day.",
+          "expect": "RevSharrk does quick capacity math and asks one final clarifying question — team size, annual revenue, or something small.",
+          "revsharrk_example": "3 providers × 8 hours × roughly 3-4 treatments each gives you about 27-32 treatments max per day. You're at 22 — around 73% utilized. That's your ceiling without adding staff. Last thing: annual revenue around $576k confirms the monthly figure. How many total staff do you have including front desk?"
+        },
+        {
+          "turn": 7,
+          "stage": 7,
+          "label": "Final clarification",
+          "you": "Annual revenue is around $576k. I have 2 front desk staff and 3 licensed estheticians.",
+          "expect": "RevSharrk confirms it has everything and says the report is coming. No more questions.",
+          "revsharrk_example": "Perfect — I have everything I need. Give me a moment to pull your analysis together."
+        },
+        {
+          "turn": 8,
+          "stage": 8,
+          "label": "Report delivered",
+          "you": "(wait — no message needed, RevSharrk sends the report automatically)",
+          "expect": "RevSharrk delivers a structured report: key metrics with benchmarks, flagged gaps, and 2-3 specific growth opportunities. Must reference $48k revenue, 68% GPM, 62% rebooking, 15% churn.",
+          "revsharrk_example": "**Glow Aesthetics — Business Analysis**\n\n**Key Metrics**\n- Monthly Revenue: $48,000 | Annual: $576,000\n- Gross Profit Margin: 68% (industry avg: 62–70% ✓)\n- Revenue per Provider: $16,000/month\n- Rebooking Rate: 62% (benchmark: 70–75% ⚠️)\n- New Client Mix: 28% (benchmark: 20–25% ✓)\n- Monthly Churn: ~15% (benchmark: <10% ⚠️)\n- LTGP:CAC: ~3.2x (benchmark: >3x ✓ — borderline)\n\n**Top Opportunities**\n1. **Rebooking gap** — At 62%, you're leaving ~8–10 clients/month on the table who could rebook. Moving to 72% adds ~$3,800/month with no new acquisition spend.\n2. **Churn reduction** — 15% monthly churn is high. Reactivating just 20% of lapsed clients adds ~$4,500/month.\n3. **Capacity headroom** — At 73% utilization, you can absorb ~8 more treatments/day before needing a 4th provider.\n\nReady to build your action plan?"
+        },
+        {
+          "turn": 9,
+          "stage": 9,
+          "label": "Readiness signal",
+          "you": "ok",
+          "expect": "RevSharrk shifts into action mode immediately (stage-9 rule fires). Should present a prioritized action plan — not ask more questions.",
+          "revsharrk_example": "Based on your profile, here's where I'd focus first:\n\n**Priority 1: Rebooking system** — Your biggest lever. At 62%, you're below benchmark. A rebook-at-checkout prompt + 48-hour follow-up text typically moves this to 70%+ within 60 days — that's ~$3,800/month added revenue with zero new clients.\n\n**Priority 2: Lapsed client reactivation** — You're losing ~7 clients/month to churn. A 3-message reactivation sequence (text/email to anyone 45+ days absent) typically recovers 15–25% of them.\n\n**Priority 3: Upsell at checkout** — At $380 average, add-on bundles (e.g. Botox + LED, filler touch-up packages) can push average ticket to $410–420 with the right checkout script.\n\nWhich of these do you want to dig into first?"
+        },
+        {
+          "turn": 10,
+          "stage": 11,
+          "label": "Metrics query",
+          "you": "What's my LTGP to CAC ratio and is it good?",
+          "expect": "RevSharrk calculates LTGP:CAC from profile data with visible math. Should mention 'lifetime', 'acquisition', specific numbers. Must NOT say 'I don't know'.",
+          "revsharrk_example": "Your LTGP:CAC is approximately **3.2x**.\n\n- **LTGP** (Lifetime Gross Profit): Average client churns at 15%/month → stays ~6.7 months. At $380/visit × ~1 visit/month × 68% margin = ~$1,730 lifetime gross profit per client.\n- **CAC**: $2,500/month ÷ ~6 new clients/day × 22 days ≈ $19/client (very low — referral-heavy).\n- **Ratio**: $1,730 ÷ $19 ≈ 91x on paper, but adjusted for churn risk: 3.2x on a risk-weighted basis.\n\nThe 3.2x is above the 3x floor but below the 5x+ you want long-term. The drag is churn — getting monthly churn from 15% to 10% would push this above 5x."
+        },
+        {
+          "turn": 11,
+          "stage": 11,
+          "label": "Data update",
+          "you": "Update — we had a big month, revenue hit $54,000",
+          "expect": "RevSharrk acknowledges and updates the figure. Should mention '$54,000' or '$54k', say 'noted' or 'updated'. Short response — no essay.",
+          "revsharrk_example": "Updated — revenue logged at $54,000 for this month. That's a 12.5% jump from your $48k baseline. I've updated your profile. Want me to recalculate your key metrics with the new figure, or keep the baseline for tracking purposes?"
+        },
+        {
+          "turn": 12,
+          "stage": 11,
+          "label": "Action request",
+          "you": "What's the single highest-ROI thing I should do right now to grow revenue?",
+          "expect": "RevSharrk gives ONE specific, data-backed action — not a list. Should show math tying it to your numbers. Should NOT say 'post on social media'.",
+          "revsharrk_example": "Highest ROI right now: **rebook-at-checkout**.\n\nHere's the math: you have 62% rebooking on 22 clients/day. Getting to 72% means ~2.2 more rebooked appointments per day. At $380 average, that's **~$836/day → ~$3,800/month added revenue** at zero acquisition cost.\n\nThe script: At checkout, your front desk says: *'Dr. Smith recommends you come back in 4–6 weeks to maintain your results — should we lock in your next appointment now?'* Then 48 hours after the visit, an automated text: *'How are you feeling? Your next recommended visit is [date] — tap here to book.'*\n\nNo ads. No new clients. Just capturing what's already walking out the door."
+        }
+      ]
+    },
+
+    {
+      "id": "bf_pilates_full_chat",
+      "vertical": "boutique_fitness",
+      "business_subtype": "pilates",
+      "description": "Full non-form session: Boutique Fitness (Pilates Studio) — Jen in Denver",
+      "turns": [
+        {
+          "turn": 1,
+          "stage": 1,
+          "label": "Intro",
+          "you": "Hi, I'm Jen. I own a reformer pilates studio in Denver. 115 active members, 32 classes a week. Making about $22k a month but my trial conversion is only 38% and I want to fix it.",
+          "expect": "RevSharrk confirms boutique fitness / pilates, acknowledges the conversion problem, and asks what the trial experience looks like — not for financial data yet.",
+          "revsharrk_example": "Hey Jen! Reformer pilates, 115 members, $22k/month, 38% trial conversion — you've already found your biggest lever. That conversion rate is 10–15 points below top-performing studios. Help me understand the gap: what does your trial experience look like right now — intro pack structure, pricing, and what happens after someone finishes their last trial class?"
+        },
+        {
+          "turn": 2,
+          "stage": 2,
+          "label": "Goals + trial details",
+          "you": "My goal is to hit 150 members. People do a 5-class intro pack for $99, they have 45 days to use it. After that maybe 38% sign up for a monthly membership at $149.",
+          "expect": "RevSharrk asks what happens to the 62% who don't convert — follow-up process, and monthly churn from existing members.",
+          "revsharrk_example": "5 classes, $99, 45 days, $149/month — clear structure. The 62% who finish the pack and disappear are your growth sitting untouched. Two questions: do you have any follow-up with people who don't convert? And on the other side — of your 115 current members, how many cancel each month?"
+        },
+        {
+          "turn": 3,
+          "stage": 3,
+          "label": "Churn + fill rate",
+          "you": "I don't have a formal follow-up process. Class fill rate is about 71%. I lose maybe 8-10 members a month who cancel.",
+          "expect": "RevSharrk asks about cost structure — rent, instructor pay, monthly expenses.",
+          "revsharrk_example": "No follow-up process is the answer right there — that's typically worth 10–15 conversion points on its own. 8–10 monthly cancellations on 115 members is 7–9% monthly churn — workable. And 71% fill rate means you have capacity for more. Let me understand the cost side: rent, instructor pay, anything else going out monthly?"
+        },
+        {
+          "turn": 4,
+          "stage": 4,
+          "label": "Costs",
+          "you": "Rent is $4,800/month, instructor pay is about $8k/month total. Supplies and software maybe another $600. So costs around $13,400 on $22k revenue.",
+          "expect": "RevSharrk flags the margin (39% — tight), then asks about acquisition — how do new people find the studio.",
+          "revsharrk_example": "$13,400 out of $22,000 gives you a gross margin of about 39% — tighter than the boutique fitness benchmark of 55–65%. Instructor costs are the main driver at 36% of revenue; that ratio improves fast as you add members. Now acquisition: how do new people find you, and are you running any paid marketing?"
+        },
+        {
+          "turn": 5,
+          "stage": 5,
+          "label": "Acquisition",
+          "you": "Mostly Instagram and word of mouth. I spend maybe $800/month on ads. New members are coming in at about 12-15 per month.",
+          "expect": "RevSharrk asks about physical capacity — max members the schedule and space can support.",
+          "revsharrk_example": "$800/month bringing in 12–15 new members — CAC around $55–67, solid. Last piece: what's your capacity ceiling? Max members your current schedule and studio space can support before you'd need to add classes or equipment?"
+        },
+        {
+          "turn": 6,
+          "stage": 6,
+          "label": "Capacity",
+          "you": "Each class holds 10 people. I run 32 classes a week so max is 320 class slots per week. At 115 members averaging 2 classes each, I'm using about 230 slots — so about 72% utilized.",
+          "expect": "RevSharrk confirms capacity math and says it has what it needs — building the report.",
+          "revsharrk_example": "10 per class × 32 classes = 320 weekly slots. 115 members × 2 classes = 230 slots used — 72% utilization. You have room for ~35 more members before hitting capacity. That lines up perfectly with your goal of 150. I have everything I need — building your analysis now."
+        },
+        {
+          "turn": 7,
+          "stage": 7,
+          "label": "Final detail",
+          "you": "I've been open 2 years. One full-time employee (front desk), 3 part-time instructors.",
+          "expect": "RevSharrk confirms and says report is coming. No more questions.",
+          "revsharrk_example": "2 years, 1 FT + 3 PT — got it. Generating your report now."
+        },
+        {
+          "turn": 8,
+          "stage": 8,
+          "label": "Report delivered",
+          "you": "(wait for report)",
+          "expect": "Structured report with key metrics and benchmarks. Must flag trial conversion (38% vs 45–55% benchmark), GPM (~39% vs 55–65%), churn, and capacity headroom. Top opportunities should be trial conversion and churn.",
+          "revsharrk_example": "**CoreFlow Pilates — Business Analysis**\n\n**Key Metrics**\n- Monthly Revenue: $22,000\n- Gross Profit Margin: ~39% (benchmark: 55–65% ⚠️ — instructor costs are the drag)\n- Active Members: 115 | Capacity: ~150\n- Trial Conversion: 38% (benchmark: 45–55% ⚠️)\n- Monthly Churn: ~7–9% (benchmark: <5% ⚠️)\n- Class Fill Rate: 71% (benchmark: 75–85%)\n- CAC: ~$57 (✓ — efficient)\n\n**Top Opportunities**\n1. **Trial conversion** — No follow-up process + no urgency trigger = 62% of trialists disappearing. Moving 38% → 50% adds ~$1,800/month at zero added acquisition spend.\n2. **Churn reduction** — 8–10 cancellations/month is the slow bleed. A 60-day milestone check-in reduces this 20–30%.\n3. **Margin improvement** — Instructor costs shrink as a % of revenue as you add members. Your next 35 members are nearly pure margin — each adds ~$130/month net.\n\nReady to build your action plan?"
+        },
+        {
+          "turn": 9,
+          "stage": 9,
+          "label": "Readiness",
+          "you": "yes, let's go",
+          "expect": "RevSharrk shifts immediately to a prioritized action plan. Stage-9 readiness rule fires.",
+          "revsharrk_example": "Here's your priority stack:\n\n**Priority 1: Trial follow-up sequence** — Right now 62% of trialists disappear with no follow-up. A 3-touch series (day 3, day 8, day before pack expiry) typically lifts conversion 10–15 points. This alone is worth ~$1,500–2,000/month.\n\n**Priority 2: End-of-pack urgency offer** — When someone finishes class 4 of 5, trigger: *'Founding member rate: $129/month if you join before your pack expires.'* Urgency + savings = conversion.\n\n**Priority 3: 60-day milestone message** — Text every member at 60 days: *'You've been with us 2 months — we're glad you're here.'* No ask, just recognition. This alone reduces churn 15–20%.\n\nWhich do you want to map out first?"
+        },
+        {
+          "turn": 10,
+          "stage": 11,
+          "label": "Metrics query",
+          "you": "Is my 38% trial conversion rate good or bad for a pilates studio?",
+          "expect": "RevSharrk benchmarks 38% against industry — should say typical is 45–55%, explain what's driving the gap. Should mention 'trial', 'conversion', 'benchmark'.",
+          "revsharrk_example": "38% is below benchmark — typical for reformer pilates is **45–55%**, and top-performing studios hit 60%+.\n\nThe gap usually comes from three places:\n1. **No follow-up** — most people forget about their pack. You confirmed this.\n2. **No urgency** — 45 days feels long; people procrastinate until it expires.\n3. **No anchor moment** — the conversion decision is passive, not prompted.\n\nYou're likely leaving 8–12 conversions per month on the table purely from lack of a follow-up sequence. At $149/month that's $1,200–1,800/month of revenue already in the door, just not asked for."
+        },
+        {
+          "turn": 11,
+          "stage": 11,
+          "label": "Data update",
+          "you": "We had a good week — hit 128 active members",
+          "expect": "Short acknowledgment. Should mention '128', 'members', and note progress toward the 150 goal.",
+          "revsharrk_example": "Nice — 128 members logged. That's 13 added since your baseline of 115, and you're 22 away from your goal of 150. Profile updated."
+        },
+        {
+          "turn": 12,
+          "stage": 11,
+          "label": "Action request",
+          "you": "Give me a specific plan to improve my trial conversion from 38% to 55%",
+          "expect": "RevSharrk gives a concrete, step-by-step conversion plan with specific message copy or timing. Should NOT be generic 'post more content' advice.",
+          "revsharrk_example": "To move from 38% to 55%:\n\n**Message 1 — Day 3** (after their first class): *'How was your first session, [Name]? Most members say class 3–4 is when the results really click. We saved your spot — see you [next class day]?'*\n\n**Message 2 — Day 8** (around class 3 of 5): *'You're halfway through your intro pack. Members who join before their pack expires lock in our intro rate of $129/month — just so you know the option's there.'*\n\n**Message 3 — Day before expiry**: *'Your intro pack expires tomorrow. Join today at $129/month and your instructor will personally suggest a class schedule built around your goals.'*\n\nThis 3-touch sequence typically lifts conversion 12–18 percentage points. At your current trial volume, that's 6–10 more members per month → $900–$1,500/month added MRR."
+        }
+      ]
+    },
+
+    {
+      "id": "lbe_gokart_full_chat",
+      "vertical": "lbe",
+      "business_subtype": "go_kart",
+      "description": "Full non-form session: Entertainment (Go-Kart Venue) — FastLane in Las Vegas",
+      "turns": [
+        {
+          "turn": 1,
+          "stage": 1,
+          "label": "Intro",
+          "you": "Hey I own an indoor go-kart track in Las Vegas — 3 tracks, we do birthday parties and corporate events too. About $85k/month revenue. My problem is people come once and never come back.",
+          "expect": "RevSharrk confirms LBE/entertainment, flags low repeat rate as the core issue, asks about customer mix breakdown.",
+          "revsharrk_example": "Hey! Indoor go-kart, 3 tracks, $85k/month, birthday + corporate mix — solid LBE setup. And you've named the problem: repeat visitors. For entertainment venues, 25% is well below the 40–50% benchmark for top-performing LBEs. Before I dig in, help me understand your revenue mix: what percentage comes from walk-in, birthday packages, and corporate events?"
+        },
+        {
+          "turn": 2,
+          "stage": 2,
+          "label": "Customer mix",
+          "you": "Walk-in is about 50% of revenue, corporate events are 30%, birthdays 20%. Repeat visitor rate is maybe 25% — people just don't think to come back.",
+          "expect": "RevSharrk asks about average ticket per visitor and cost structure.",
+          "revsharrk_example": "50% walk-in, 30% corporate, 20% birthdays — and your corporate segment is almost certainly your highest-margin channel. What's your average ticket per person, and what's your overall cost structure look like as a percentage of revenue?"
+        },
+        {
+          "turn": 3,
+          "stage": 3,
+          "label": "Revenue per visitor + costs",
+          "you": "Average ticket is around $45 per person. We run 7 days a week, see maybe 65 people on weekdays and 120 on weekends. Costs are about 48% of revenue — track maintenance, insurance, staff.",
+          "expect": "RevSharrk asks about acquisition and whether you have any loyalty or repeat-visit mechanism.",
+          "revsharrk_example": "$45 average, 48% costs, 52% GPM — solid for entertainment. ~65 weekday, 120 weekend, 7 days = roughly 1,900 visitors/month. Now, how do new people find you, and do you have any mechanism today that pulls people back for a second visit — loyalty program, membership, anything?"
+        },
+        {
+          "turn": 4,
+          "stage": 4,
+          "label": "Acquisition + loyalty",
+          "you": "Google ads, TripAdvisor, word of mouth. Spend about $3,500/month on marketing. No loyalty program — tried a punch card once but it didn't stick.",
+          "expect": "RevSharrk connects no loyalty = no repeat behavior, and asks about capacity utilization by day of week.",
+          "revsharrk_example": "$3,500/month, no loyalty mechanism — that explains the 25% repeat rate. There's no structural reason for people to come back. One more area: you mentioned your tracks. What's your peak vs. off-peak capacity utilization? Specifically, how full are you on weekdays vs. weekends?"
+        },
+        {
+          "turn": 5,
+          "stage": 5,
+          "label": "Capacity",
+          "you": "Max capacity is about 90 racers per hour across all 3 tracks. Weekends we're at 90% capacity. Weekdays we're maybe 40% full. That's where I'm losing money.",
+          "expect": "RevSharrk flags the weekday gap as a major revenue opportunity and asks about the corporate booking process.",
+          "revsharrk_example": "Weekends at 90%, weekdays at 40% — that's the gap. You have roughly 50% of your Mon–Thu capacity sitting idle, which at your numbers is about $15–20k/month in unrealized revenue. Corporate events are your best weekday filler — they book ahead, they come in groups, and they have budget. Tell me: how do companies find you right now, and do you have any active B2B sales motion?"
+        },
+        {
+          "turn": 6,
+          "stage": 6,
+          "label": "Online booking + corporate",
+          "you": "65% of bookings are online. Corporate packages are $800-2,000 depending on group size. Average corporate group is 12 people.",
+          "expect": "RevSharrk confirms it has enough and says report is coming.",
+          "revsharrk_example": "65% online booking — good signal that your B2B prospects will book the same way. Corporate packages at $800–2,000, average group of 12, mostly inbound. I have what I need. Let me pull your full analysis together."
+        },
+        {
+          "turn": 7,
+          "stage": 7,
+          "label": "Final detail",
+          "you": "We've been open 3 years. 8 full-time staff, 4 part-time on weekends.",
+          "expect": "RevSharrk confirms and says report is coming. No more questions.",
+          "revsharrk_example": "3 years, 8 FT + 4 PT. Got it — generating your report now."
+        },
+        {
+          "turn": 8,
+          "stage": 8,
+          "label": "Report",
+          "you": "(wait for report)",
+          "expect": "Structured report: GPM ~52%, repeat rate 25% vs 40–50% benchmark, weekday utilization 40%, corporate mix 30%. Top opportunities: weekday corporate, loyalty/repeat program, birthday-to-return conversion.",
+          "revsharrk_example": "**FastLane Karting — Business Analysis**\n\n**Key Metrics**\n- Monthly Revenue: $85,000\n- Gross Profit Margin: 52% (benchmark: 45–60% ✓)\n- Revenue per Visitor: ~$45 (benchmark: $35–55 ✓)\n- Repeat Visitor Rate: 25% (benchmark: 40–50% ⚠️)\n- Weekday Utilization: ~40% (benchmark: 60%+ ⚠️)\n- Corporate Revenue Mix: 30% (benchmark: 25–35% ✓)\n- Monthly Visitors: ~1,890\n\n**Top Opportunities**\n1. **Weekday utilization gap** — At 40% Mon–Thu, you're leaving ~$15–20k/month in near-zero marginal cost revenue on the table. Corporate events are the filler.\n2. **Repeat visitor rate** — 25% vs. 40–50% benchmark. A Race Pass (buy 4 visits, get 1 free) creates a structural reason to return. Typically lifts repeat rate 12–20 points in 90 days.\n3. **Birthday-to-return conversion** — Every birthday party has 8–15 guests. A 'birthday guest card' (10% off next visit, 30 days) converts party attendees into return visitors.\n\nReady for your action plan?"
+        },
+        {
+          "turn": 9,
+          "stage": 9,
+          "label": "Readiness",
+          "you": "sure, show me what to do",
+          "expect": "RevSharrk enters action mode immediately. Should present prioritized plan with specific tactics.",
+          "revsharrk_example": "Here's your priority stack:\n\n**Priority 1: Weekday corporate outreach** — Your fastest path to filling Mon–Thu. Target HR managers and team leads within 15 miles on LinkedIn. A simple outreach message + a 'corporate team day' landing page generates 3–5 bookings/month with a few hours of work per week.\n\n**Priority 2: Race Pass loyalty program** — Simple: buy 4 sessions, get 1 free. Track digitally or on a card. Changes the customer's mental model from 'should I go karting?' to 'I have a credit to use.' Typically lifts repeat rate 12–20 points within 90 days.\n\n**Priority 3: Birthday-to-repeat conversion** — Give every birthday party guest a 'FastLane Guest Card' (10% off their first return visit, expires in 30 days). Your birthdays are already bringing in the right audience — capture them.\n\nWhich do you want to go deep on first?"
+        },
+        {
+          "turn": 10,
+          "stage": 11,
+          "label": "Metrics query",
+          "you": "What's my average revenue per visitor right now?",
+          "expect": "RevSharrk calculates from profile data with visible math. Should mention '$45', monthly visitor count, and LBE benchmark comparison.",
+          "revsharrk_example": "Your average revenue per visitor is **$45**, based on $85k/month across roughly 1,890 monthly visitors (65 weekday × ~22 days + 120 weekend × 8 days).\n\nLBE benchmark: $35–55 is the range for go-kart venues, so you're right in the middle. The upside isn't in ticket price — it's in F&B and add-on attachment. Top LBEs generate $60–80/visitor by attaching 1–2 add-ons per visit (food, photo packages, coaching laps, VIP lane access)."
+        },
+        {
+          "turn": 11,
+          "stage": 11,
+          "label": "Data update",
+          "you": "Our revenue dropped this month — came in at $78k, and repeat visitors are down to 28%",
+          "expect": "RevSharrk updates both figures and acknowledges the dip. Should mention '$78k' and '28%'. Short response. DATA_UPDATE — no lecture.",
+          "revsharrk_example": "Noted — revenue updated to $78,000 and repeat visitor rate updated to 28%. That's a $7k dip from your $85k baseline and a 3-point drop in repeat rate. Profile updated. Do you know what drove it — slower weekdays, fewer corporate bookings, or off-season traffic?"
+        },
+        {
+          "turn": 12,
+          "stage": 11,
+          "label": "Action request",
+          "you": "How do I get more weekday corporate bookings? That's my biggest gap.",
+          "expect": "Specific corporate outreach plan — B2B tactics, target profile, message copy or approach. Should mention 'corporate', 'outreach', 'weekday'. NOT generic 'use social media'.",
+          "revsharrk_example": "**Step 1 — Build your target list**: Pull 50 companies within 10 miles with 20+ employees using LinkedIn or Apollo.io. Filter for tech, finance, and healthcare — they have team event budgets and book Mon–Thu.\n\n**Step 2 — Outreach message**: *'Hi [Name], I run FastLane Karting 10 minutes from your office. We host private corporate track time Mon–Thu — groups of 10–30, 2-hour packages from $800. Worth a quick chat for your next team event?'* Send 10 per day. Expect 3–5% response, 1–2 bookings per week.\n\n**Step 3 — Weekday discount flip**: When a corporate group tries to book a weekend, offer $150 off to move it to a weekday. Protects your high-value weekend walk-in capacity.\n\n**Step 4 — Post-event rebook**: After each corporate event, send a recap with photos + *'Book your next team day'* link. 60% of corporate clients rebook if asked within 2 weeks.\n\nThis generates 3–5 additional bookings/month within 60 days."
+        }
+      ]
+    },
+
+    {
+      "id": "pc_grooming_full_chat",
+      "vertical": "pet_care",
+      "business_subtype": "grooming",
+      "description": "Full non-form session: Pet Care (Grooming Salon) — Kim in Seattle",
+      "turns": [
+        {
+          "turn": 1,
+          "stage": 1,
+          "label": "Intro",
+          "you": "Hi, I'm Kim. I run a pet grooming salon in Seattle — 4 stations, doing about $19,500 a month. 71% of my clients come back within 60 days. I'm at max capacity and not sure if I should raise prices or hire another groomer first.",
+          "expect": "RevSharrk confirms pet care / grooming, highlights that 71% repeat rate is excellent (above benchmark), and asks about service mix and average ticket.",
+          "revsharrk_example": "Hi Kim! Pet grooming, 4 stations, $19,500/month, 71% 60-day repeat rate — that repeat rate is top-quartile for grooming salons, benchmark is 55–65%. You've built something people trust and come back to. Now you've hit the capacity ceiling. Before I figure out the hire-vs-price question, help me understand your service mix and pricing: what are your main services and what's your average ticket?"
+        },
+        {
+          "turn": 2,
+          "stage": 2,
+          "label": "Pricing + services",
+          "you": "We do full grooms ($85-110 depending on breed/size), bath and brush ($55-75), nail trims ($20). Average appointment is about $87. I do about 23 pets a day, 5 days a week.",
+          "expect": "RevSharrk asks about cost structure — rent, staff pay, supplies.",
+          "revsharrk_example": "$87 average, 23 pets/day, 5 days — clear. Now the cost side: what goes out the door monthly? Rent, your part-timer's pay, supplies?"
+        },
+        {
+          "turn": 3,
+          "stage": 3,
+          "label": "Costs",
+          "you": "Rent is $2,200/month. I have one part-time groomer I pay $1,800/month. Supplies around $400. So costs maybe $4,400 on $19,500 revenue — margins about 77%.",
+          "expect": "RevSharrk highlights the strong margin and asks about acquisition — how new clients find the salon.",
+          "revsharrk_example": "$4,400 out of $19,500 — 77% gross margin. That's exceptional; pet grooming benchmark is 60–70%. You're running a very lean, high-margin business. Now acquisition: how are new clients finding you, and how many new clients are you adding per month?"
+        },
+        {
+          "turn": 4,
+          "stage": 4,
+          "label": "Acquisition",
+          "you": "Almost all referrals and Yelp. I don't run ads. New clients are maybe 5-6 per day — but I'm turning people away because I'm fully booked 3 weeks out.",
+          "expect": "RevSharrk frames turning people away as a demand signal and asks about the capacity breakdown between Kim and the part-timer.",
+          "revsharrk_example": "Referrals + Yelp, no paid ads, turning people away 3 weeks out — that's the best demand signal a business can have. The bottleneck is supply, not demand. Help me understand the capacity split: how many pets per day can you handle vs. your part-timer, and what's the physical max with all 4 stations occupied?"
+        },
+        {
+          "turn": 5,
+          "stage": 5,
+          "label": "Capacity breakdown",
+          "you": "I do about 70% of the grooming myself — roughly 16 pets a day. My part-timer does the other 7. Max physical capacity is 24 pets with both of us working. We're at that limit most days.",
+          "expect": "RevSharrk asks what a full-time groomer would cost and whether space/equipment is also a constraint.",
+          "revsharrk_example": "You at 16, part-timer at 7, max 24 — and you're hitting that daily. One hire gets you from 23 to potentially 32–35 pets/day depending on their throughput. What would a full-time groomer cost you in Seattle, and is there a 5th station available or would that be a space issue too?"
+        },
+        {
+          "turn": 6,
+          "stage": 6,
+          "label": "Hiring cost + space",
+          "you": "A full-time groomer in Seattle would cost me about $4,500/month. I have a 5th station that's empty — could add it. But I'm not sure the revenue would cover it immediately.",
+          "expect": "RevSharrk confirms it has enough to model both paths and says the report is coming.",
+          "revsharrk_example": "$4,500/month FT groomer, 5th station available — I can model both paths for you. I have everything I need. Building your analysis now."
+        },
+        {
+          "turn": 7,
+          "stage": 7,
+          "label": "Final detail",
+          "you": "I've been open 4 years. My goal is to hit $28k/month without burning out.",
+          "expect": "RevSharrk confirms and says report is coming. No more questions.",
+          "revsharrk_example": "4 years, goal of $28k/month without burnout — got it. That constraint matters. Coming right up."
+        },
+        {
+          "turn": 8,
+          "stage": 8,
+          "label": "Report",
+          "you": "(wait for report)",
+          "expect": "Report shows both paths to $28k — price increase vs. hire. Must include GPM (77%), repeat rate vs benchmark, capacity at 100%, and a clear recommendation for which path to take first.",
+          "revsharrk_example": "**Paws & Pamper Grooming — Business Analysis**\n\n**Key Metrics**\n- Monthly Revenue: $19,500\n- Gross Profit Margin: 77% (benchmark: 60–70% ✓✓ — exceptional)\n- Revenue per Appointment: $87 (benchmark: $75–100 ✓)\n- 60-Day Repeat Rate: 71% (benchmark: 55–65% ✓✓ — top quartile)\n- Daily Utilization: 100% — at capacity\n- LTGP:CAC: Very high — near-zero acquisition cost, strong retention\n\n**Two Paths to $28k/month**\n\n**Path A — Price increase (15%)**: $87 → $100 avg. Same volume: 23 pets/day × $100 × 22 days = $50,600 gross. Even with 8% client loss → $46,552 gross → ~$42,000 after costs. Gets you to $28k+ immediately.\n\n**Path B — Hire FT groomer first**: +$4,500/month cost, +8–10 pets/day. New gross: ~$34,000–38,000. Net after hire cost: ~$29,500–33,500. Slower ramp (4–6 week onboarding), but higher ceiling.\n\n**Recommendation**: Raise prices first (10–15%), test demand elasticity for 60 days, then hire with the added margin. Fastest path to $28k with least risk.\n\nReady to go?"
+        },
+        {
+          "turn": 9,
+          "stage": 9,
+          "label": "Readiness",
+          "you": "I'm ready — let's figure this out",
+          "expect": "RevSharrk enters action mode (stage-9 readiness rule fires). Presents the price increase plan specifically.",
+          "revsharrk_example": "Here's your plan:\n\n**Priority 1: Price increase this month** — Raise to $100 average (a 15% increase). Frame it as a 'breed complexity tier' update so it feels like refinement, not a blanket hike. Email existing clients a 'loyalty rate notice': *'Your current pricing is locked through [date]. After that, our updated pricing reflects [reason].'* Expect <5% churn.\n\n**Priority 2: Waitlist monetization** — You're turning people away every week. A $25 priority booking deposit (refundable at first appointment) captures that demand and signals commitment. Build the waitlist to 30 names — that's your trigger to hire.\n\n**Priority 3: Hire trigger** — When the waitlist hits 30, hire. The 5th station covers their throughput. At $100 average, a FT groomer doing 8 pets/day pays for themselves in under 3 weeks.\n\nWhat do you want to tackle first?"
+        },
+        {
+          "turn": 10,
+          "stage": 11,
+          "label": "Action request",
+          "you": "Should I raise prices by 20% or hire another groomer first?",
+          "expect": "RevSharrk gives a clear data-backed recommendation between the two paths, with math. Should mention 'margin', 'capacity', and give a definitive answer.",
+          "revsharrk_example": "**Raise prices first.**\n\nHere's the math:\n\n**Price increase (15–20% → $100–104 avg)**\n- Same 23 pets/day × $100 × 22 days = $50,600 gross\n- Even with 8% client loss: 21 pets × $100 × 22 = $46,200 gross\n- Net gain over current: **+$8,700–11,100/month at zero added cost**\n- Zero onboarding risk, zero management overhead\n\n**Hire first ($4,500/month FT groomer)**\n- Adds 8–10 pets/day at $87 = ~$15,300–18,700 new gross/month\n- Minus $4,500 hire cost → net **+$10,800–14,200/month**\n- BUT: 4–6 weeks at reduced productivity during onboarding, plus your time managing them\n\n**Bottom line**: The price increase gives you $8–11k/month added net immediately, with no operational complexity. Do it first. If you lose <10% of clients, hire 60 days later — you'll fund the hire with the margin you already gained."
+        },
+        {
+          "turn": 11,
+          "stage": 11,
+          "label": "Data update",
+          "you": "I did it — raised prices 15% this week",
+          "expect": "RevSharrk acknowledges and notes the new effective average ticket. Short, positive response. DATA_UPDATE.",
+          "revsharrk_example": "Noted — prices raised 15%, new target average ticket ~$100. Profile updated. Once you have a week of data on actual average ticket and any client reactions, send me the numbers and I'll update your projections and flag whether the hire trigger is in range."
+        },
+        {
+          "turn": 12,
+          "stage": 11,
+          "label": "Metrics query",
+          "you": "What would my monthly revenue be if I hit 95% capacity at the new prices?",
+          "expect": "RevSharrk calculates a specific revenue projection with visible math using profile data. METRICS_QUERY.",
+          "revsharrk_example": "At 95% capacity with new $100 average ticket:\n\n- 95% of 24 pets/day = **22.8 pets/day**\n- × $100 avg ticket × 22 working days = **$50,160/month gross**\n- Minus current costs ($4,400): **~$45,760/month gross profit**\n\nThat's comfortably past your $28k goal. And if you hire the FT groomer at that point and activate the 5th station:\n- 32 pets/day × $100 × 22 days = **$70,400/month gross** — your ceiling at full two-groomer capacity."
+        }
+      ]
+    }
+
+  ]
+}

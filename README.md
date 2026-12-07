@@ -1,67 +1,84 @@
-# Business Consulting Agent (core)
+# Business Consulting Agent
 
-The decision core of a production AI consulting agent for restaurants and other small businesses, live at [provensuccess.ai](https://provensuccess.ai).
+A production multi-agent system that acts as a business consultant for small businesses. Owners chat with it at [provensuccess.ai](https://provensuccess.ai). It collects their numbers, finds their weakest metric, recommends one action at a time, keeps their analytics dashboard up to date from the conversation, and checks in on results.
 
-The agent walks an owner through a 16-stage conversation: intake, a diagnosis of their numbers, a prioritized growth action, then progress check-ins. This repo is a focused extract of that system: the parts that decide *what happens next* and *what the numbers are*. The web app, auth, storage and UI live in a private repo.
+This repo is a public extract of the production code. The web app, auth and billing UI live in a private repo.
 
-## What the LLM decides vs. what code fixes
-
-| The LLM decides (judgment) | Code fixes (must be right every time) |
+| Folder | What it is |
 |---|---|
-| Which growth action fits this owner's stated problem | Which stages exist, their order, gates and allowed transitions (`stage-config.ts`) |
-| Whether to **keep**, **refine** or **replace** an action that hasn't worked yet | All metric math: gross margin, CAC, LTGP, LTGP:CAC, churn (`calculator.ts`, `business-metrics-calculator.ts`) |
-| How to read free-text answers in context | Input validation and plausibility checks (`metric-validator.ts`) |
-| | The catalog of actions the model may choose from (`fbi-action-catalog.ts`) |
-| | Guards, output parsing and fallbacks around every model call (`fbi-action-selector.ts`, `llm-service.ts`) |
+| [`consult-b/`](consult-b) | **The production agent service.** Python, FastAPI and LangGraph on Google Cloud Run. Multi-agent graph, RAG, golden-dataset evals, guardrails, model fallback chain, semantic cache. |
+| [`typescript-core/`](typescript-core) | The earlier TypeScript decision core: a deterministic stage machine, metric math and guarded LLM action selection. |
 
-The model chooses from a closed menu, and its answer is parsed and range-checked. It never invents an action or computes a number.
+## Architecture
 
 ```mermaid
-flowchart LR
-    U[Owner's answer] --> SM[Stage machine<br/>code]
-    SM --> CALC[Metric math<br/>code]
-    CALC --> STEP[Step on the 8-step ladder<br/>code]
-    STEP --> G{Guards<br/>code}
-    G -- "too little context / one option / walk-in rule" --> D[Deterministic default]
-    G -- otherwise --> LLM[LLM picks action<br/>keep / refine / replace]
-    LLM --> P{Parse + range check<br/>code}
-    P -- invalid / error / timeout --> D
-    P -- valid --> A[Action shown to owner]
-    D --> A
+flowchart TD
+    U[Owner message] --> IN[Input harness<br/>API key, sanitize, length cap,<br/>NeMo jailbreak and injection rails]
+    IN --> SUP{Supervisor<br/>deterministic routing}
+    SUP -- "stages 1-7" --> PROF[Business Profiler<br/>extracts profile from chat or form]
+    SUP -- "stage 8" --> REP[Business Reporter<br/>computes metrics, picks weakest one]
+    SUP -- "check-in due" --> CHK[Check-in Agent<br/>monthly, quarterly, annual]
+    SUP -- "cancel intent" --> CAN[Cancellation Agent]
+    SUP -- "stage 9+" --> CLS[Intent Classifier<br/>LLM, structured output]
+    CLS -- METRICS_QUERY --> MA[Metrics Analysis]
+    CLS -- DATA_UPDATE --> DU[Data Update<br/>updates KPIs from chat]
+    CLS -- CUSTOM_METRIC --> CM[Custom Metrics<br/>new tracked KPI]
+    CLS -- ACTION_REQUEST --> RAG[RAG Action Agent<br/>one action, self-healing on rejection]
+    CLS -- SUPPORT --> SUPT[Customer Support]
+    RAG --> KB[(Curated action library<br/>+ BM25 frameworks index)]
+    PROF & REP & DU & CM --> STORE[(Supabase profile<br/>feeds the analytics dashboard)]
+    MA & DU & CM & RAG & REP & PROF & CHK & SUPT & CAN --> OUT[Output guardrails] --> R[Reply]
 ```
 
-### Example: choosing an action
+### What the LLM decides vs. what code decides
 
-`selectActionNumberForProblem()` in [`src/business/fbi-action-selector.ts`](src/business/fbi-action-selector.ts):
+| LLM (judgment) | Code (must be right every time) |
+|---|---|
+| Classifying intent after onboarding (chain-of-thought, structured output) | Routing by stage, check-in and cancellation state (`agents/supervisor.py`) |
+| Extracting profile fields from free text | Stage advancement rules and required fields |
+| Choosing and wording one action from retrieved options | All metric math, and which metric is weakest (`agents/business_reporter.py`) |
+| Explaining metrics in plain language | Retrieval: curated library first, then BM25, minus already-rejected actions (`tools/business_tools.py`) |
+| | Paywall, opt-out, goodbye and refund guards, max-iteration cutoff |
+| | Model fallback chain, cooldowns, retries (`core/llm_utils.py`) |
 
-1. **Guards before any API call.** If the problem statement is too short, or the step has only one action, or a walk-in business hits a step that needs customer contact data, code returns a fixed answer and no model is called.
-2. **LLM call.** Haiku first, Sonnet as fallback (`callHaikuWithSonnetFallback` in [`src/utils/llm-service.ts`](src/utils/llm-service.ts)). The prompt includes the owner's business type, metrics and what they already tried, and asks for `ACTION_NUMBER: n | KEEP | REFINE`.
-3. **Parse and validate.** Anything unparseable or out of range falls back to a safe default. The function always returns a valid action.
+## The analytics loop
+
+Chat is also the dashboard's input. When an owner says "we did $42k last month" or "track revenue per booking":
+
+1. The **Intent Classifier** routes the message to **Data Update** or **Custom Metrics**.
+2. The agent extracts the change with structured output and **recomputes every metric**, even when no earlier report exists.
+3. The updated profile, KPIs and the current action playbook are saved to Supabase, and the web dashboard reads them from there.
+4. **Metrics Analysis** answers "how are we trending?" from a bounded (~500-token) computed summary, not a raw data dump.
+
+## Reliability harness
+
+- **Golden dataset evals:** [`consult-b/tests/golden/dataset.json`](consult-b/tests/golden/dataset.json) has 49 cases across 4 verticals, both form and chat inputs, and every routing intent, plus edge cases such as "a fact with no question" and "a fact plus 'what do I do?'". The tests check routing accuracy, profile extraction and required or forbidden phrases in responses. [`review.py`](consult-b/tests/golden/review.py) is a CLI for human review of cases.
+- **Model migration eval:** [`harness/model_migration_eval.py`](consult-b/harness/model_migration_eval.py). When Groq deprecated the Llama models, this scored the replacement candidates against each other on the production classifier and extraction prompts before switching.
+- **Fallback chain:** Groq models first, then free-tier Gemini, then OpenRouter, with per-model cooldowns after rate limits. Stages 11-13 use a separate Azure OpenAI chain ([`core/llm_utils.py`](consult-b/core/llm_utils.py)).
+- **Guardrails:** NeMo Guardrails rails for jailbreak and prompt-injection attempts on input ([`nemo_rails/`](consult-b/nemo_rails)), output validation, input sanitization and length caps ([`harness/`](consult-b/harness)).
+- **Semantic cache:** fastembed embeddings with a Redis HNSW index, separated by conversation stage so an onboarding answer is never served after onboarding. It has a circuit breaker that skips the cache after repeated Redis failures ([`core/semantic_cache.py`](consult-b/core/semantic_cache.py)).
+- **Memory:** Redis for short-term session history and Supabase pgvector for long-term profiles. Both fail soft, so an agent can always continue.
+- **Observability:** Langfuse tracing per agent ([`harness/observability.py`](consult-b/harness/observability.py)).
+- **Regression tests from production bugs:** many tests are named after real failures, for example `test_rag_action_agent_no_regen.py`, `test_semantic_cache_stage_isolation.py` and `test_llm_utils_reasoning_leak.py`. Comments in the code record what broke live and why.
 
 ## Run it
 
 ```bash
-npm install
-npm test          # 77 tests, no API key needed (the model is mocked)
-npm run typecheck
+# Python agent service
+cd consult-b
+uv sync --extra dev
+uv run pytest                 # 238 offline tests; live-model evals skip without a key
+GROQ_API_KEY=... uv run pytest tests/test_golden_evals.py -v   # golden-dataset evals
+
+# TypeScript core
+cd typescript-core
+npm install && npm test       # 77 tests, model mocked
 ```
 
-To call a real model, set `ANTHROPIC_API_KEY` in your environment.
+No secrets are in this repo. Keys come from environment variables (see `consult-b/config.py`).
 
-## What's in here
+## What's in the sample data
 
-```
-src/
-  conversation/stage-config.ts       16 stages, gates, allowed transitions
-  business/
-    fbi-action-selector.ts           guarded LLM action selection
-    fbi-action-catalog.ts            action catalog (public sample, see below)
-    calculator.ts                    metric calculations with data-source priority
-    business-metrics-calculator.ts   step-by-step, explainable metric math
-    metric-validator.ts              input plausibility checks
-    action-calculator.ts             action prioritization
-  utils/llm-service.ts               model calls with fallback
-__tests__/business/                  unit tests for all of the above
-```
-
-**Catalog note:** the production catalog holds detailed playbooks for 8 steps × 33 actions × 13 business types. This public sample keeps every step and action name but includes method detail only for Step 1 (two business types).
+- `consult-b/data/frameworks.md` is a sample knowledge base of widely taught business frameworks, written for this repo. Production indexed a larger private knowledge base.
+- `consult-b/data/curated_actions.json` is the curated action library the RAG agent searches first.
+- `typescript-core` includes a trimmed action catalog: every step and action is listed, but full playbook detail only for Step 1.

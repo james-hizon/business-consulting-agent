@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+# curated_actions.json (business_tools.py) and frameworks.md
+# (framework_retriever.py) are loaded at runtime — everything else in data/ (reference docs, not imported
+# by any code) stays excluded.
+data/*
+!data/curated_actions.json
+!data/frameworks.md
+tests/
+.env
+.env.*
+.git/
